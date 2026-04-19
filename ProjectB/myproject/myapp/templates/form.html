@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ลงทะเบียน</title>
+    <!-- ใช้งาน Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; background-color: #fff; }
+        .navbar-custom { background-color: #3b3f45; }
+        .hero {
+            background-image: url('https://img.freepik.com/premium-photo/abstract-wave-blue-background-soft-lines-shapes-delicate-curves-generative-ai_181870-779.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .btn-pink { background-color: #db2777; color: white; border: none; }
+        .btn-pink:hover { background-color: #be185d; color: white; }
+        .btn-orange { background-color: #f97316; color: white; border: none; }
+        .btn-orange:hover { background-color: #ea580c; color: white; }
+        .form-header { background-color: #1d74eb; border-top-left-radius: 4px; border-top-right-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <!-- แถบนำทาง (Navbar) ที่เชื่อมทั้ง 3 หน้าเข้าด้วยกัน -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="/">ICT12367 SPU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fs-6">
+                    <li class="nav-item">
+                        <a class="nav-link text-white me-3" href="{% url 'home' %}">หน้าแรก</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold me-3" href="{% url 'form' %}">ลงทะเบียน</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="{% url 'about' %}">เกี่ยวกับเรา</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+ 
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <h1 class="text-white fw-bold display-5">ยินดีต้อนรับสู่เว็บไซต์ของรายวิชา ICT12367</h1>
+        </div>
+    </section>
+
+    <main class="container my-5 d-flex justify-content-center">
+        <div class="card shadow-sm border" style="width: 100%; max-width: 600px; border-color: #e2e8f0; border-radius: 4px;">
+            <div class="form-header text-white text-center py-3">
+                <h4 class="mb-0 fw-bold">แบบฟอร์มบันทึกข้อมูลประชากร</h4>
+            </div>
+            <form method="post" action="/form/" class="p-4">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label" style="color: #4b5563;">ชื่อประชากร</label>
+                    <input type="text" class="form-control" name="name" placeholder="กรุณากรอกชื่อ-นามสกุล">
+                </div>
+                
+                <div class="mb-4">
+                    <label for="age" class="form-label" style="color: #4b5563;">อายุ</label>
+                    <input type="number" class="form-control" name="age" placeholder="กรอกข้อมูลอายุเป็นตัวเลข">
+                </div>
+                
+                <div class="d-flex justify-content-center gap-2 mt-4">
+                    <button type="submit" class="btn btn-pink px-4 py-2" style="border-radius: 4px;">ลงทะเบียน</button>
+                    <button type="reset" class="btn btn-orange px-4 py-2" style="border-radius: 4px;">ล้างข้อมูล</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
